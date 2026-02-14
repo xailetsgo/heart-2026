@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love ❤️</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="portrait-body">
+    <p id="typewriter-canvas" class="portrait-text"></p>
+
+    <script>
+        const message = "ILOVEYOU"; 
+        const container = document.getElementById('typewriter-canvas');
+        
+        // 1. Check if image exists
+        const img = new Image();
+        img.src = "image.png"; 
+        img.onerror = function() {
+            console.error("Could not find image.png! Check the filename.");
+            document.body.style.background = "red"; // Screen turns red if image is missing
+        };
+
+        function fillScreen() {
+            // Fill until the text height is greater than the window height
+            if (container.offsetHeight < window.innerHeight + 100) {
+                container.textContent += message.repeat(50); 
+                // We use a tiny timeout to ensure the browser has time to render
+                setTimeout(fillScreen, 10);
+            }
+        }
+
+        window.onload = fillScreen;
+    </script>
+</body>
+</html>

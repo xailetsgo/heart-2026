@@ -1,0 +1,35 @@
+.portrait-body {
+    margin: 0;
+    padding: 0;
+    background: #000; 
+    overflow: hidden;
+}
+
+.portrait-text {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial Black', sans-serif;
+    font-size: 10px;
+    line-height: 8px;
+    letter-spacing: -1px;
+    text-align: justify;
+    word-break: break-all;
+    
+    width: 100vw;
+    min-height: 100vh;
+    display: block;
+
+    /* RE-CHECK FILENAME HERE */
+    background-image: url('image.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    /* Filters: If image is too dark, decrease brightness to 1.5 */
+    filter: grayscale(1) contrast(1.5) brightness(1.2);
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent; /* Using color: transparent is safer than text-fill-color */
+}
